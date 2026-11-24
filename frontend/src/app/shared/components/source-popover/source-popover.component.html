@@ -1,0 +1,63 @@
+<span
+  class="source-popover-wrapper"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (focusout)="onFocusOut($event)">
+  <button
+    #triggerBtn
+    type="button"
+    class="source-trigger"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="popoverId"
+    aria-haspopup="dialog"
+    aria-label="Ver fuente oficial y normativa vigente"
+    (focus)="onMouseEnter()"
+    (click)="togglePopover($event)">
+    <span aria-hidden="true">i</span>
+  </button>
+
+  @if (isOpen()) {
+    <div
+      [id]="popoverId"
+      class="source-popover"
+      role="dialog"
+      [attr.aria-labelledby]="titleId"
+      [ngStyle]="popoverStyle()"
+      (mouseenter)="onMouseEnter()"
+      (mouseleave)="onMouseLeave()">
+      <div class="source-popover__header">
+        <span class="source-popover__year">Ejercicio {{ fiscalYear() }}</span>
+        <button
+          type="button"
+          class="source-popover__close"
+          aria-label="Cerrar detalle de fuente"
+          (click)="close()">
+          ×
+        </button>
+      </div>
+
+      @if (governingBody()) {
+        <p class="source-popover__gov">
+          <strong>Órgano competente:</strong> {{ governingBody() }}
+        </p>
+      }
+
+      <p [id]="titleId" class="source-popover__title">{{ source().title }}</p>
+      <p class="source-popover__citation">{{ source().legal_citation }}</p>
+
+      <div class="source-popover__footer">
+        <span class="source-popover__publisher">{{ source().publisher }}</span>
+        @if (source().official_url) {
+          <a
+            class="source-popover__link"
+            [href]="source().official_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'Consultar fuente oficial en ' + source().publisher + ' (abre en nueva pestaña)'">
+            Consultar fuente oficial ↗
+          </a>
+        }
+      </div>
+    </div>
+  }
+</span>

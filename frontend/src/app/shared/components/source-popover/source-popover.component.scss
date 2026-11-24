@@ -1,0 +1,146 @@
+.source-popover-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 0.35rem;
+}
+
+.source-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-control);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+  font-family: Georgia, serif;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  /* Área táctil mínima WCAG 2.2 SC 2.5.8 (26x26px) manteniendo el icono visual discreto */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background: #e2e8f0;
+  }
+}
+
+.source-popover {
+  position: fixed;
+  z-index: 1000;
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  padding: 0.85rem 0.95rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-popover);
+  text-align: left;
+  animation: popoverFadeIn 0.14s ease-out;
+}
+
+.source-popover__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.source-popover__year {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-civic-emerald);
+  background: var(--color-civic-emerald-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.source-popover__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  &:hover { color: var(--color-text); background: var(--color-surface-subtle); }
+}
+
+.source-popover__gov {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.source-popover__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.source-popover__citation {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.source-popover__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-top: 1px solid var(--color-surface-subtle);
+  padding-top: 0.5rem;
+}
+
+.source-popover__publisher {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.source-popover__link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+@keyframes popoverFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .source-popover {
+    animation: none;
+  }
+}
