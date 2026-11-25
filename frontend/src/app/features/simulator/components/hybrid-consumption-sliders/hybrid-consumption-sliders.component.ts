@@ -68,7 +68,7 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
       </div>
 
       @if (fineTuningOpen()) {
-        <div class="grid-2" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--color-surface-subtle);">
+        <div class="grid-2" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--color-border-subtle);">
           <div class="slider-group">
             <div class="slider-head">
               <label for="vat4">Alimentación básica / libros (IVA 4%)</label>

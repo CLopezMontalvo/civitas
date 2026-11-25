@@ -61,6 +61,7 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
     .compare-kpis { margin-bottom: 1rem; }
     .kpi {
       background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
       border-radius: var(--radius-sm);
       padding: 0.9rem;
       display: flex;
@@ -89,7 +90,8 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
       flex-wrap: wrap;
       gap: 0.65rem 1rem;
       padding: 0.75rem;
-      background: #f8fafc;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
       border-radius: var(--radius-sm);
     }
     .receipt-row__title { font-size: 0.9rem; font-weight: 600; color: var(--color-primary); }

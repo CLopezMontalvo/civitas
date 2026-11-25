@@ -40,19 +40,19 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
     }
   `,
   styles: [`
-    main { min-height: calc(100vh - 140px); padding-bottom: 2rem; outline: none; }
+    main { min-height: calc(100vh - 140px); padding-bottom: 2.5rem; outline: none; }
     .civitas-footer {
-      border-top: 1px solid var(--color-border);
-      background: var(--color-surface);
-      font-size: 0.8rem;
-      color: var(--color-text-muted);
-      padding: 1.25rem 0;
+      border-top: 1px solid var(--color-chrome-border);
+      background: var(--color-chrome-bg);
+      font-size: 0.82rem;
+      color: var(--color-chrome-text-muted);
+      padding: 2.25rem 0 2.5rem;
     }
     .footer-content {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.85rem;
       text-align: center;
     }
     .footer-nav {
@@ -60,36 +60,37 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.45rem 0.6rem;
+      gap: 0.5rem 0.75rem;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
 
       a {
-        color: var(--color-text-secondary);
+        color: var(--color-chrome-text-muted);
         text-decoration: none;
-        padding: 0.2rem 0.35rem;
+        padding: 0.25rem 0.5rem;
         border-radius: var(--radius-sm);
-        transition: color 0.15s ease;
+        transition: color 0.15s ease, background-color 0.15s ease;
 
         &:hover, &:focus-visible {
-          color: var(--color-primary);
-          text-decoration: underline;
+          color: #ffffff;
+          background: var(--color-chrome-hover);
+          text-decoration: none;
         }
       }
     }
     .sep {
-      color: var(--color-border-control);
+      color: #475569;
     }
     .back-to-top {
-      color: var(--color-civic-emerald) !important;
+      color: var(--color-chrome-accent) !important;
       font-weight: 700;
     }
     .footer-legal {
       margin: 0;
-      font-size: 0.76rem;
-      color: var(--color-text-muted);
+      font-size: 0.78rem;
+      color: #94a3b8;
       max-width: 850px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
   `],
 })

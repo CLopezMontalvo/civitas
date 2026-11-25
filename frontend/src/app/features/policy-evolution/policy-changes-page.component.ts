@@ -113,6 +113,7 @@ import { SourcePopoverComponent } from '../../shared/components/source-popover/s
       p { margin: 0; font-size: 0.88rem; color: var(--color-text); }
       &--empirical {
         background: var(--color-surface-subtle);
+        border: 1px solid var(--color-border-subtle);
         padding: 0.75rem;
         border-radius: var(--radius-sm);
       }

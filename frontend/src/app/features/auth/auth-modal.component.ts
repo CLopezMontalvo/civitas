@@ -218,6 +218,7 @@ import { EuroCurrencyPipe } from '../../shared/pipes/euro-currency.pipe';
       padding: 0.65rem;
       border-radius: var(--radius-sm);
       background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
       small { display: block; font-size: 0.74rem; color: var(--color-text-muted); }
     }
     .history-item__right {

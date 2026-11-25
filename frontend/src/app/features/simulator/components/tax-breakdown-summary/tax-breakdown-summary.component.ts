@@ -108,6 +108,7 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
       padding: 0.9rem;
       border-radius: var(--radius-sm);
       background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
       display: flex;
       flex-direction: column;
       gap: 0.2rem;
@@ -128,7 +129,8 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
       gap: 0.35rem 1rem;
       padding: 0.55rem 0.75rem;
       border-radius: var(--radius-sm);
-      background: #f8fafc;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
     }
     .item-row__left { display: flex; align-items: center; flex-wrap: wrap; font-size: 0.88rem; min-width: 0; }
     .item-row__amount { font-size: 0.95rem; color: var(--color-primary); white-space: nowrap; margin-left: auto; }

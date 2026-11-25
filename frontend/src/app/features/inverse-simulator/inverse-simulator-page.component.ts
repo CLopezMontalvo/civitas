@@ -140,20 +140,22 @@ type SimulatorMode = 'DAILY' | 'HEALTH_EPISODES';
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.15rem;
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
+      padding: 0.75rem 1.25rem;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--color-border);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
       margin-bottom: -2px;
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--color-text-secondary);
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: all 0.15s ease;
       min-height: 44px;
 
       &:hover {
+        background: #ffffff;
         color: var(--color-primary);
       }
 
@@ -165,8 +167,11 @@ type SimulatorMode = 'DAILY' | 'HEALTH_EPISODES';
 
     .tab-btn--active {
       color: var(--color-primary);
-      border-bottom-color: var(--color-primary);
+      background: #ffffff;
+      border-color: var(--color-border);
+      border-top: 3px solid var(--color-primary);
       font-weight: 700;
+      box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .tab-icon {

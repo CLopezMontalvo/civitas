@@ -37,12 +37,12 @@ import { AuthService } from '../../../core/services/auth.service';
   `,
   styles: [`
     .navbar {
-      background: var(--color-surface);
-      border-bottom: 1px solid var(--color-border);
+      background: var(--color-chrome-bg);
+      border-bottom: 1px solid var(--color-chrome-border);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 1px 4px rgba(15, 41, 66, 0.04);
+      box-shadow: 0 4px 20px -2px rgba(11, 30, 51, 0.28);
     }
     .navbar__inner {
       display: flex;
@@ -50,8 +50,8 @@ import { AuthService } from '../../../core/services/auth.service';
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.75rem 1.25rem;
-      padding-top: 0.7rem;
-      padding-bottom: 0.7rem;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
     }
     .navbar__brand {
       display: flex;
@@ -60,16 +60,17 @@ import { AuthService } from '../../../core/services/auth.service';
       flex-shrink: 0;
     }
     .navbar__logo {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--color-primary);
+      letter-spacing: 0.05em;
+      color: #ffffff;
       line-height: 1.1;
     }
     .navbar__subtitle {
       font-size: 0.72rem;
-      color: var(--color-civic-emerald);
+      color: var(--color-chrome-accent);
       font-weight: 600;
+      letter-spacing: 0.02em;
     }
     .navbar__links {
       display: flex;
@@ -77,16 +78,25 @@ import { AuthService } from '../../../core/services/auth.service';
       flex-wrap: wrap;
       gap: 0.35rem;
       a {
-        padding: 0.45rem 0.75rem;
+        padding: 0.5rem 0.85rem;
         border-radius: var(--radius-sm);
         text-decoration: none;
         font-weight: 600;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         white-space: nowrap;
-        color: var(--color-text-secondary);
-        transition: background-color 0.15s ease, color 0.15s ease;
-        &:hover { background: var(--color-surface-subtle); color: var(--color-primary); }
-        &.active { background: var(--color-primary); color: #ffffff; }
+        color: var(--color-chrome-text-muted);
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+          background: var(--color-chrome-hover);
+          color: #ffffff;
+        }
+        &.active {
+          background: rgba(255, 255, 255, 0.16);
+          color: #ffffff;
+          border-bottom-color: var(--color-chrome-accent);
+        }
       }
     }
     .navbar__auth {
@@ -100,10 +110,19 @@ import { AuthService } from '../../../core/services/auth.service';
       font-size: 0.84rem;
       white-space: nowrap;
       width: auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.45);
+        color: #ffffff;
+      }
     }
     .navbar__user {
       font-size: 0.8rem;
-      color: var(--color-text-muted);
+      color: var(--color-chrome-text-muted);
       max-width: 180px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -114,7 +133,7 @@ import { AuthService } from '../../../core/services/auth.service';
         order: 3;
         width: 100%;
         padding-top: 0.5rem;
-        border-top: 1px solid var(--color-surface-subtle);
+        border-top: 1px solid var(--color-chrome-border);
         overflow-x: auto;
         flex-wrap: nowrap;
         -webkit-overflow-scrolling: touch;
