@@ -48,6 +48,14 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
       color: var(--color-chrome-text-muted);
       padding: 2.25rem 0 2.5rem;
     }
+    @media (max-width: 768px) {
+      main {
+        padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+      }
+      .civitas-footer {
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
     .footer-content {
       display: flex;
       flex-direction: column;
