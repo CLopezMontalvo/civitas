@@ -17,6 +17,8 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
     <footer class="civitas-footer">
       <div class="civitas-container footer-content">
         <nav class="footer-nav" aria-label="Navegación secundaria del pie de página">
+          <a routerLink="/">Inicio</a>
+          <span class="sep" aria-hidden="true">·</span>
           <a routerLink="/simulador">Simulador Fiscal</a>
           <span class="sep" aria-hidden="true">·</span>
           <a routerLink="/impacto">Impacto Tangible</a>

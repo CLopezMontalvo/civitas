@@ -1,7 +1,14 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'simulador', pathMatch: 'full' },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () =>
+      import('./features/home/landing-page.component').then(
+        (m) => m.LandingPageComponent
+      ),
+  },
   {
     path: 'simulador',
     loadComponent: () =>
@@ -30,5 +37,5 @@ export const routes: Routes = [
         (m) => m.PolicyChangesPageComponent
       ),
   },
-  { path: '**', redirectTo: 'simulador' },
+  { path: '**', redirectTo: '' },
 ];

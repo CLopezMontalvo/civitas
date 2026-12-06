@@ -9,12 +9,13 @@ import { AuthService } from '../../../core/services/auth.service';
   template: `
     <header class="navbar">
       <div class="navbar__inner civitas-container">
-        <a routerLink="/simulador" class="navbar__brand" aria-label="CIVITAS Inicio">
+        <a routerLink="/" class="navbar__brand" aria-label="CIVITAS Inicio">
           <span class="navbar__logo">CIVITAS</span>
           <span class="navbar__subtitle">Transparencia Fiscal 2025/2026</span>
         </a>
 
         <nav class="navbar__links" aria-label="Navegación principal de escritorio">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
           <a routerLink="/simulador" routerLinkActive="active">Simulador Fiscal</a>
           <a routerLink="/impacto" routerLinkActive="active">Impacto Tangible</a>
           <a routerLink="/simulador-inverso" routerLinkActive="active">¿Y sin lo público?</a>
@@ -48,6 +49,14 @@ import { AuthService } from '../../../core/services/auth.service';
 
     <!-- Barra de navegación inferior fija para móvil (Mobile First Ergonomics & WCAG 2.2) -->
     <nav class="bottom-nav" aria-label="Navegación principal móvil">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="bottom-nav__item">
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span class="bottom-nav__label">Inicio</span>
+      </a>
+
       <a routerLink="/simulador" routerLinkActive="active" class="bottom-nav__item">
         <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="4" y="2" width="16" height="20" rx="2"></rect>
@@ -133,14 +142,15 @@ import { AuthService } from '../../../core/services/auth.service';
     .navbar__links {
       display: flex;
       align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: 0.3rem;
       a {
-        padding: 0.5rem 0.85rem;
+        padding: 0.48rem 0.72rem;
         border-radius: var(--radius-sm);
         text-decoration: none;
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         white-space: nowrap;
         color: var(--color-chrome-text-muted);
         transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
