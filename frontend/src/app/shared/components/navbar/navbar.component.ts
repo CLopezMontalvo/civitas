@@ -114,15 +114,18 @@ import { AuthService } from '../../../core/services/auth.service';
     }
     .navbar__inner {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
       gap: 0.75rem 1.25rem;
-      padding-top: 0.75rem;
-      padding-bottom: 0.75rem;
+      min-height: 68px;
+      padding-top: 0;
+      padding-bottom: 0;
     }
     .navbar__brand {
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-self: center;
       text-decoration: none;
       flex-shrink: 0;
     }
@@ -141,20 +144,24 @@ import { AuthService } from '../../../core/services/auth.service';
     }
     .navbar__links {
       display: flex;
-      align-items: center;
+      align-items: stretch;
+      align-self: stretch;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.3rem;
+      flex-wrap: nowrap;
+      gap: 0;
       a {
-        padding: 0.48rem 0.72rem;
-        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 1.25rem;
+        border-radius: 0;
         text-decoration: none;
         font-weight: 600;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         white-space: nowrap;
         color: var(--color-chrome-text-muted);
         transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-        border-bottom: 2px solid transparent;
+        border-bottom: 3px solid transparent;
 
         &:hover {
           background: var(--color-chrome-hover);
@@ -167,9 +174,16 @@ import { AuthService } from '../../../core/services/auth.service';
         }
       }
     }
+    @media (max-width: 1100px) {
+      .navbar__links a {
+        padding: 0 0.8rem;
+        font-size: 0.85rem;
+      }
+    }
     .navbar__auth {
       display: flex;
       align-items: center;
+      align-self: center;
       gap: 0.5rem;
       flex-shrink: 0;
     }
