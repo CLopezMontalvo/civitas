@@ -71,7 +71,13 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
         <div class="grid-2" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--color-border-subtle);">
           <div class="slider-group">
             <div class="slider-head">
-              <label for="vat4">Alimentación básica / libros (IVA 4%)</label>
+              <label for="vat4">
+                Primera necesidad y cultura (IVA 4%)
+                <civitas-source-popover
+                  [source]="vatSuperReducedSource"
+                  governingBody="Cortes Generales (Ley 37/1992, art. 91.Dos.1)"
+                  fiscalYear="2025/2026" />
+              </label>
               <strong>{{ state.simulationInput().consumption.annual_spend_vat_super_reduced_eur | euroCurrency:0 }}</strong>
             </div>
             <input
@@ -248,6 +254,19 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
 export class HybridConsumptionSlidersComponent {
   readonly state = inject(SimulationStateService);
   readonly fineTuningOpen = signal<boolean>(false);
+
+  /** Base legal del tipo superreducido del 4 % (alimentos básicos, libros, medicamentos, etc.). */
+  readonly vatSuperReducedSource: SourceReference = {
+    code: 'BOE-LIVA-ART91-TIPO-4',
+    title: 'IVA superreducido 4 %: alimentos básicos, libros y otros bienes de primera necesidad',
+    legal_citation:
+      'Art. 91.Dos.1 Ley 37/1992 del IVA: pan, harina, leche, huevos, frutas, verduras, legumbres, ' +
+      'tubérculos y cereales; libros, periódicos y revistas no publicitarios (también en formato digital); ' +
+      'medicamentos de uso humano; prótesis y sillas de ruedas; viviendas de protección oficial.',
+    official_url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740',
+    publisher: 'Boletín Oficial del Estado (BOE)',
+    fiscal_year: '2025/2026',
+  };
 
   /** Explicación sencilla de los CVF e IVTM para el usuario. */
   readonly ivtmCvfSource: SourceReference = {
