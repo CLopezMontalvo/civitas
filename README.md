@@ -33,7 +33,41 @@ El contenedor `backend` ejecuta automáticamente al arrancar:
 2. `python -m app.seeds.seed_2025_2026` (carga idempotente de parámetros fiscales, 15 tramos RETA, ordenanzas municipales, COFOG, costes unitarios y cambios normativos 2025/2026)
 3. `uvicorn app.main:app --host 0.0.0.0 --port 8000`
 
+## Flujo Recomendado de Desarrollo (Día a Día)
+
+El contenedor `civitas-frontend` compila Angular en modo producción y lo sirve con Nginx sin volúmenes de código fuente, por lo que no refleja los cambios en vivo. Para desarrollar de forma ágil:
+
+### 1. Para programar (recarga instantánea en el frontend)
+Deja `db` y `backend` corriendo en Docker, para solo `frontend` (para liberar el puerto `4200`) y ejecuta Angular en local (ya incluye `proxy.conf.json` apuntando al backend en `http://localhost:8001`):
+
+```bash
+docker compose -f docker/docker-compose.yml up -d db backend
+docker compose -f docker/docker-compose.yml stop frontend
+cd frontend && npm start
+```
+
+### 2. Para validar antes de cerrar una tarea o hacer commit/merge
+Detén `npm start` (`Ctrl + C`) y reconstruye la imagen de producción del frontend una sola vez para comprobar que el build de producción y Nginx funcionan correctamente:
+
+```bash
+docker compose -f docker/docker-compose.yml up -d --build frontend
+```
+
+### 3. Comandos útiles de Docker
+```bash
+# Ver estado de los contenedores
+docker compose -f docker/docker-compose.yml ps
+
+# Ver logs del backend en tiempo real
+docker compose -f docker/docker-compose.yml logs -f backend
+
+# Parar todo el proyecto
+docker compose -f docker/docker-compose.yml down
+```
+
 ## Ejecución de Tests Unitarios del Motor Fiscal
+
+**Cuándo ejecutarlos:** al modificar cálculos de `tax_engine/`, `impact_engine.py`, `inverse_engine.py` o el catálogo fiscal (`fiscal_catalog_2025_2026.py`), tras actualizar dependencias de Python y antes de hacer `commit` o `merge` a `master`. No es necesario si solo cambias estilos, textos, HTML o SVG del frontend.
 
 ```bash
 # Con Python estándar (sin dependencias externas para el motor puro):
