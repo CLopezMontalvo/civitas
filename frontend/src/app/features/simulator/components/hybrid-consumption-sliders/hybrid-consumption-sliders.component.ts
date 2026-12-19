@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ConsumptionInput, FuelType } from '../../../../core/models/fiscal.models';
+import { ConsumptionInput, FuelType, SourceReference } from '../../../../core/models/fiscal.models';
 import { SimulationStateService } from '../../../../core/services/simulation-state.service';
 import { SourcePopoverComponent } from '../../../../shared/components/source-popover/source-popover.component';
 import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
@@ -157,7 +157,13 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
           </div>
 
           <div>
-            <label class="field-label" for="ivtm-select">Vehículo (IVTM Ordenanza Municipal)</label>
+            <label class="field-label" for="ivtm-select">
+              Vehículo · Potencia fiscal (CVF)
+              <civitas-source-popover
+                [source]="ivtmCvfSource"
+                governingBody="Ayuntamiento (Ordenanza IVTM) · RDL 2/2004"
+                fiscalYear="2025/2026" />
+            </label>
             <select
               id="ivtm-select"
               class="field-control"
@@ -242,6 +248,20 @@ import { EuroCurrencyPipe } from '../../../../shared/pipes/euro-currency.pipe';
 export class HybridConsumptionSlidersComponent {
   readonly state = inject(SimulationStateService);
   readonly fineTuningOpen = signal<boolean>(false);
+
+  /** Explicación sencilla de los CVF e IVTM para el usuario. */
+  readonly ivtmCvfSource: SourceReference = {
+    code: 'BOE-TRLRHL-ART95-IVTM',
+    title: '¿Qué es la potencia fiscal (CVF) y el impuesto de circulación?',
+    legal_citation:
+      'Los CVF (caballos fiscales) no son la potencia real de tu coche en CV, sino un número que ' +
+      'calcula el tamaño del motor para decidir cuánto pagas cada año por el impuesto de circulación ' +
+      '(IVTM) en tu ayuntamiento. Puedes ver tus CVF exactos en el permiso de circulación o la ficha ' +
+      'técnica (un coche compacto normal suele tener entre 8 y 12 CVF).',
+    official_url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214',
+    publisher: 'Boletín Oficial del Estado (RDL 2/2004, art. 95)',
+    fiscal_year: '2025/2026',
+  };
 
   updateConsumption(field: keyof ConsumptionInput, value: number): void {
     const current = this.state.simulationInput().consumption;
