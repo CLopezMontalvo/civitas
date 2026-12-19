@@ -86,3 +86,11 @@ cd backend && pytest -v
 - `GET /api/v1/policy-changes`: Cambios normativos 2025/2026 con justificación empírica y jurídica.
 - `GET /api/v1/budgets/{jurisdiction_code}`: Presupuesto COFOG y costes unitarios de la jurisdicción.
 - `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET/POST /api/v1/users/me/simulations`: Cuenta voluntaria JWT.
+
+## Autoría y Licencia
+
+- **Idea original y desarrollo:** Cristina López Montalvo (2026).
+- **Licencia:** [CC BY-NC-SA 4.0](LICENSE) (*Atribución-NoComercial-CompartirIgual 4.0 Internacional*).
+  - Puedes copiar, modificar y compartir este proyecto de forma gratuita citando siempre a **Cristina López Montalvo** como autora original e indicando si se han realizado cambios.
+  - No se permite el uso con fines comerciales y cualquier obra derivada debe distribuirse bajo la misma licencia ([resumen oficial](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)).
+  - El software y los cálculos se ofrecen con carácter informativo y «tal cual», sin garantías ni responsabilidad por parte de la autora.
